@@ -26,7 +26,84 @@
   }
   @media (max-width: 860px) {
     .kit-shell { grid-template-columns: 1fr; }
-    .kit-nav { position: static !important; height: auto !important; border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+    /* Nav como barra de tabs horizontal, centrada, con scroll si no entra */
+    .kit-nav {
+      position: static !important;
+      height: auto !important;
+      border-right: none !important;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 1rem 1rem 0.85rem;
+      text-align: center;
+    }
+    .kit-nav__brand, .kit-nav__tag { display: none; } /* ya está el h1 abajo, no hace falta repetir marca */
+    .kit-nav__list {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      justify-content: center;
+      gap: 0.3rem;
+      padding-bottom: 0.2rem;
+    }
+    .kit-nav__list::-webkit-scrollbar { display: none; }
+    .kit-nav__list a {
+      flex-shrink: 0;
+      gap: 0.35rem;
+      padding: 0.4rem 0.7rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 999px;
+      font-size: 0.72rem;
+    }
+
+    /* Contenido centrado */
+    .kit-main { padding: var(--space-xl) var(--space-md) var(--space-2xl); text-align: center; }
+    .kit__section { margin-top: 0; padding-top: 1rem; }
+    .kit__intro { display: flex; flex-direction: column; align-items: center; }
+    .kit__sub { margin-left: auto; margin-right: auto; }
+
+    .kit__section-head { flex-direction: column; align-items: center; gap: 0.4rem; }
+    .kit__section-note { margin-left: auto; margin-right: auto; }
+
+    .kit__grid { justify-items: center; }
+    .kit__row { justify-content: center; }
+    .kit__block { align-items: center; }
+    .kit__icons-row { justify-content: center; flex-wrap: wrap; gap: 1.25rem; }
+
+    /* Formas: una sola columna, tamaño consistente, centradas */
+    .kit__shapes-grid {
+      grid-template-columns: 1fr !important;
+      justify-items: center;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+    .kit__shape { width: 100%; }
+
+    /* Cards: una sola columna a ancho completo, sin desborde */
+    .kit__cards-grid {
+      grid-template-columns: 1fr !important;
+      max-width: 420px !important;
+      margin: 0 auto;
+      justify-items: stretch;
+    }
+    .kit__card-slot { width: 100%; align-items: center; }
+    .kit__card-slot > * { width: 100%; max-width: 340px; }
+
+    .type-row { flex-direction: column; align-items: center; gap: 0.4rem; }
+    .type-row__tag { width: auto; }
+    .type-row__sample { max-width: 100%; }
+  }
+
+  @media (max-width: 480px) {
+    .kit__h1 { font-size: clamp(1.6rem, 8vw, 2.2rem); }
+    .kit-main { padding: var(--space-lg) 1rem var(--space-xl); }
+    .kit__section-title { font-size: 1.15rem; }
+
+    /* Los tamaños de muestra tipográfica son inline, los bajamos con !important */
+    .type-row__sample { font-size: 1.3rem !important; }
+
+    .kit__row { gap: 0.75rem; }
+    .kit__icons-row { gap: 1rem; }
   }
 
   /* Sidebar */
